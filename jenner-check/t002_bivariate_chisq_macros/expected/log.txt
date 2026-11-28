@@ -1,0 +1,157 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Sample of Car_Insurance_Claim.csv (first 90 rows) read inline in place of the PROC IMPORT of the full file */
+4          data data0;
+5           infile datalines dsd truncover;
+6           input ID AGE :$5. GENDER :$6. RACE :$8. DRIVING_EXPERIENCE :$8. EDUCATION :$12. INCOME :$14.
+7            CREDIT_SCORE VEHICLE_OWNERSHIP VEHICLE_YEAR :$12. MARRIED CHILDREN POSTAL_CODE ANNUAL_MILEAGE
+8            VEHICLE_TYPE :$10. SPEEDING_VIOLATIONS DUIS PAST_ACCIDENTS OUTCOME;
+9          datalines;
+100        ;
+101        run;
+NOTE: DATA WORK.DATA0
+
+NOTE: Processing inline DATALINES (90 lines)
+
+NOTE: The data set WORK.DATA0 has 90 observations and 19 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+102
+103        ***** Catagorical Variables;
+104        *store all catagorical variables into list VAR_CAT;
+105        proc sql noprint;
+106         select name into :VAR_CAT separated by " "
+107         from dictionary.columns
+108         where libname = 'WORK' and memname = 'DATA0'
+109          and name not in ('ID','CREDIT_SCORE')
+110        ;quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+111        %put &VAR_CAT;
+112        ***** Categorical vs. Categorical Variables;
+113        %macro bivar_chisq(var1,var2,table=data0);
+114        proc freq data=&table;
+115         title "Chi-Square Test for &var1 vs. &var2";
+116         table &var1*&var2 /chisq nopercent norow;
+117        run; title;
+118        %mend;
+119
+120        %macro bivar_cat(var1,vlist=&var_cat,table=data0);
+121        %let nvar=%sysfunc(countw(&vlist));
+122        %do i=1 %to &nvar;
+123        	%let var2=%scan(&vlist,&i);
+124        	%if %sysfunc(prxmatch(s/^&var1$//,&var2))=0
+125        		%then %bivar_chisq(&var1,&var2,table=&table);
+126        %end;
+127        %mend;
+128
+129        %bivar_cat(OUTCOME);
+AGE GENDER RACE DRIVING_EXPERIENCE EDUCATION INCOME VEHICLE_OWNERSHIP VEHICLE_YEAR MARRIED CHILDREN POSTAL_CODE ANNUAL_MILEAGE VEHICLE_TYPE SPEEDING_VIOLATIONS DUIS PAST_ACCIDENTS OUTCOME
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+130        * OUTCOME has no significant relationship with RACE by chi-square test;
+131        %bivar_cat(RACE);
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+132        %bivar_cat(GENDER);
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.

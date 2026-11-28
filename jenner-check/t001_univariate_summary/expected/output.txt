@@ -1,0 +1,168 @@
+                                                   The Jenner System             10:55 Saturday, November 28, 2026     1
+
+                                                  The MEANS Procedure
+
+Variable              N  N Miss          Mean       Minimum  Lower Quartile        Median  Upper Quartile       Maximum
+-----------------------------------------------------------------------------------------------------------------------
+ID                   90       0    465828.367       217.000      199901.000    463792.000      675898.000    998214.000
+CREDIT_SCORE         81       9         0.532         0.171           0.454         0.535           0.625         0.796
+ANNUAL_MILEAGE       83       7     12072.289      5000.000       10000.000     12000.000       14000.000     18000.000
+SPEEDING_VIOLATIONS  90       0         1.644         0.000           0.000         0.000           3.000        13.000
+DUIS                 90       0         0.211         0.000           0.000         0.000           0.000         2.000
+PAST_ACCIDENTS       90       0         0.967         0.000           0.000         0.000           1.000         7.000
+-----------------------------------------------------------------------------------------------------------------------
+
+                             Variable                  Std Dev     Lower 95%     Upper 95%
+                                                                 CL for Mean   CL for Mean
+                             -------------------------------------------------------------
+                             ID                     283955.395    406355.061    525301.673
+                             CREDIT_SCORE                0.129         0.504         0.561
+                             ANNUAL_MILEAGE           3023.417     11412.108     12732.471
+                             SPEEDING_VIOLATIONS         2.636         1.092         2.197
+                             DUIS                        0.530         0.100         0.322
+                             PAST_ACCIDENTS              1.706         0.609         1.324
+                             -------------------------------------------------------------
+
+
+                                                   The Jenner System             10:55 Saturday, November 28, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                             AGE      Frequency    Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             16-25           22     24.44           22        24.44
+                             26-39           23     25.56           45        50.00
+                             40-64           29     32.22           74        82.22
+                             65+             16     17.78           90       100.00
+
+                                                                Cumulative    Cumulative
+                            GENDER    Frequency    Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            female           43     47.78           43        47.78
+                            male             47     52.22           90       100.00
+
+                                                                 Cumulative    Cumulative
+                           RACE        Frequency    Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           majority           83     92.22           83        92.22
+                           minority            7      7.78           90       100.00
+
+                                                                      Cumulative    Cumulative
+                      DRIVING_EXPERIENCE    Frequency    Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      0-9y                         36     40.00           36        40.00
+                      10-19y                       23     25.56           59        65.56
+                      20-29y                       23     25.56           82        91.11
+                      30y+                          8      8.89           90       100.00
+
+                                                                   Cumulative    Cumulative
+                          EDUCATION      Frequency    Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          high school           37     41.11           37        41.11
+                          none                  15     16.67           52        57.78
+                          university            38     42.22           90       100.00
+
+                                                                    Cumulative    Cumulative
+                         INCOME           Frequency    Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                         middle class            20     22.22           20        22.22
+                         poverty                 13     14.44           33        36.67
+                         upper class             36     40.00           69        76.67
+                         working class           21     23.33           90       100.00
+
+                                                                      Cumulative    Cumulative
+                       VEHICLE_OWNERSHIP    Frequency    Percent     Frequency      Percent
+                       --------------------------------------------------------------------------
+                       0                           28     31.11           28        31.11
+                       1                           62     68.89           90       100.00
+
+                                                                   Cumulative    Cumulative
+                         VEHICLE_YEAR    Frequency    Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         after 2015             27     30.00           27        30.00
+                         before 2015            63     70.00           90       100.00
+
+                                                                 Cumulative    Cumulative
+                            MARRIED    Frequency    Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            0                 44     48.89           44        48.89
+                            1                 46     51.11           90       100.00
+
+                                                                 Cumulative    Cumulative
+                           CHILDREN    Frequency    Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           0                  28     31.11           28        31.11
+                           1                  62     68.89           90       100.00
+
+                                                                   Cumulative    Cumulative
+                          POSTAL_CODE    Frequency    Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          10238                 65     72.22           65        72.22
+                          21217                  1      1.11           66        73.33
+                          32765                 20     22.22           86        95.56
+                          92101                  4      4.44           90       100.00
+
+                                                                    Cumulative    Cumulative
+                        ANNUAL_MILEAGE    Frequency    Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        .                         7      7.78            7         7.78
+                        5000                      1      1.11            8         8.89
+                        7000                      6      6.67           14        15.56
+                        8000                      5      5.56           19        21.11
+                        9000                      7      7.78           26        28.89
+                        10000                     6      6.67           32        35.56
+                        11000                     8      8.89           40        44.44
+                        12000                    14     15.56           54        60.00
+                        13000                     7      7.78           61        67.78
+                        14000                    11     12.22           72        80.00
+                        15000                     4      4.44           76        84.44
+                        16000                     8      8.89           84        93.33
+                        17000                     5      5.56           89        98.89
+                        18000                     1      1.11           90       100.00
+
+                                                                   Cumulative    Cumulative
+                         VEHICLE_TYPE    Frequency    Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         sedan                  86     95.56           86        95.56
+                         sports car              4      4.44           90       100.00
+
+                                                                       Cumulative    Cumulative
+                      SPEEDING_VIOLATIONS    Frequency    Percent     Frequency      Percent
+                      ----------------------------------------------------------------------------
+                      0                             50     55.56           50        55.56
+                      1                              7      7.78           57        63.33
+                      2                             10     11.11           67        74.44
+                      3                              9     10.00           76        84.44
+                      4                              4      4.44           80        88.89
+                      5                              2      2.22           82        91.11
+                      6                              2      2.22           84        93.33
+                      7                              2      2.22           86        95.56
+                      9                              1      1.11           87        96.67
+                      10                             2      2.22           89        98.89
+                      13                             1      1.11           90       100.00
+
+                                                               Cumulative    Cumulative
+                             DUIS    Frequency    Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             0              76     84.44           76        84.44
+                             1               9     10.00           85        94.44
+                             2               5      5.56           90       100.00
+
+                                                                    Cumulative    Cumulative
+                        PAST_ACCIDENTS    Frequency    Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        0                        54     60.00           54        60.00
+                        1                        18     20.00           72        80.00
+                        2                         6      6.67           78        86.67
+                        3                         4      4.44           82        91.11
+                        4                         2      2.22           84        93.33
+                        5                         2      2.22           86        95.56
+                        6                         1      1.11           87        96.67
+                        7                         3      3.33           90       100.00
+
+                                                                 Cumulative    Cumulative
+                            OUTCOME    Frequency    Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            0                 64     71.11           64        71.11
+                            1                 26     28.89           90       100.00

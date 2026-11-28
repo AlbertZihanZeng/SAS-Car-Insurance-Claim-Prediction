@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_bivariate_ttest_anova_macros",
+  "source_file": "DSP_project_Zihan.sas",
+  "source_blob_sha": "861c1890192d7e8e3454e7b3b1bdf2d19e2b7781",
+  "source_commit": "03bb128f9ccef056848a564e2fa7a7a32aaaef70",
+  "notes": "DSP_project_Zihan.sas (%bivar_ttest / %bivar_anova / %bivar_cont); first 90 rows of Car_Insurance_Claim.csv inlined as datalines in place of the PROC IMPORT; analysis code unchanged"
+}
